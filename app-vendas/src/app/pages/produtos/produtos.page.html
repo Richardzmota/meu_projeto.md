@@ -1,0 +1,106 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Produtos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="novoProduto()" *ngIf="!mostrarFormulario && perfil !== 'funcionario'">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Novo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="container">
+    
+    <!-- Listagem -->
+    <div class="list-section" *ngIf="!mostrarFormulario">
+      <div class="header-section">
+        <h2>Catálogo de Produtos</h2>
+        <p>Gerencie seu portfólio e estoque</p>
+      </div>
+
+      <ion-card class="data-card" *ngIf="produtos.length > 0">
+        <ion-list lines="full">
+          <ion-item *ngFor="let produto of produtos">
+            <ion-avatar slot="start" class="avatar-bg">
+              <ion-icon name="cube" color="primary"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ produto.nome }} <span class="badge">{{ produto.codigo }}</span></h2>
+              <p>R$ {{ produto.preco | number:'1.2-2' }} | Estoque: <strong>{{ produto.estoque }}</strong></p>
+            </ion-label>
+            <ion-buttons slot="end" *ngIf="perfil !== 'funcionario'">
+              <ion-button color="medium" (click)="editarProduto(produto)">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="danger" (click)="confirmarExclusao(produto.id)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+
+      <div class="empty-state" *ngIf="produtos.length === 0">
+        <ion-icon name="cube-outline"></ion-icon>
+        <h3>Nenhum produto cadastrado</h3>
+        <p *ngIf="perfil !== 'funcionario'">Cadastre o primeiro produto para começar a vender.</p>
+        <ion-button shape="round" color="primary" (click)="novoProduto()" *ngIf="perfil !== 'funcionario'">
+          Adicionar Produto
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-section" *ngIf="mostrarFormulario">
+      <div class="header-section">
+        <h2>{{ editandoId ? 'Editar Produto' : 'Novo Produto' }}</h2>
+        <p>Detalhes e controle de estoque</p>
+      </div>
+
+      <ion-card class="form-card">
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">Código SKU <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input type="text" [(ngModel)]="produtoAtual.codigo" placeholder="Ex: PRD-001"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Nome do Produto <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input type="text" [(ngModel)]="produtoAtual.nome" placeholder="Nome comercial"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Descrição</ion-label>
+            <ion-input type="text" [(ngModel)]="produtoAtual.descricao" placeholder="Detalhes adicionais"></ion-input>
+          </ion-item>
+
+          <ion-row>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="stacked">Preço (R$) <ion-text color="danger">*</ion-text></ion-label>
+                <ion-input type="number" [(ngModel)]="produtoAtual.preco" placeholder="0.00"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size="6">
+              <ion-item>
+                <ion-label position="stacked">Estoque Inicial</ion-label>
+                <ion-input type="number" [(ngModel)]="produtoAtual.estoque" placeholder="0"></ion-input>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+
+          <div class="form-actions">
+            <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">Cancelar</ion-button>
+            <ion-button color="primary" (click)="salvarProduto()">Salvar Produto</ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

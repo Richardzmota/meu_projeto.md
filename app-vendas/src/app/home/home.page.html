@@ -1,0 +1,86 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  <div class="welcome-card">
+    <h2>Olá, {{ nomeUsuario || 'Admin' }}! 👋</h2>
+    <p>Aqui está o resumo do seu negócio.</p>
+  </div>
+
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      <ion-col size="6" class="ion-padding-end">
+        <ion-card class="stat-card primary-card glass-card">
+          <ion-card-header>
+            <ion-icon name="cash-outline"></ion-icon>
+            <ion-card-subtitle>A Receber</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <h2>R$ {{ resumo.totalReceber | number:'1.2-2' }}</h2>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6" class="ion-padding-start">
+        <ion-card class="stat-card success-card glass-card">
+          <ion-card-header>
+            <ion-icon name="trending-up-outline"></ion-icon>
+            <ion-card-subtitle>Vendas Hoje</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <h2>{{ resumo.qtdVendas }}</h2>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list-header>
+    <ion-label>Atividades Recentes</ion-label>
+  </ion-list-header>
+
+  <ion-list lines="none" class="recent-list">
+    <ion-item>
+      <ion-icon name="wallet-outline" slot="start" color="success"></ion-icon>
+      <ion-label>
+        <h3>Receita Total Acumulada</h3>
+        <p>Histórico completo de vendas</p>
+      </ion-label>
+      <ion-note slot="end" color="success">R$ {{ resumo.totalVendas | number:'1.2-2' }}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-icon name="checkmark-circle-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <h3>Contas Recebidas</h3>
+        <p>Valores já baixados</p>
+      </ion-label>
+      <ion-note slot="end">R$ {{ resumo.totalRecebido | number:'1.2-2' }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-list-header>
+    <ion-label>Performance da Equipe</ion-label>
+  </ion-list-header>
+
+  <ion-list lines="none" class="recent-list">
+    <ion-item *ngFor="let vendedor of resumoVendedores; let i = index">
+      <ion-icon [name]="i === 0 ? 'trophy-outline' : 'person-outline'" slot="start" [color]="i === 0 ? 'warning' : 'medium'"></ion-icon>
+      <ion-label>
+        <h3>{{ vendedor.nome }}</h3>
+        <p>{{ vendedor.qtd }} Vendas Realizadas</p>
+      </ion-label>
+      <ion-note slot="end" color="success">R$ {{ vendedor.total | number:'1.2-2' }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

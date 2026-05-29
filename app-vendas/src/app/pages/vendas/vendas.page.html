@@ -1,0 +1,158 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>PDV / Vendas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="iniciarVenda()" *ngIf="!modoPDV">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Nova Venda
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="container">
+    
+    <!-- Histórico de Vendas (Modo Normal) -->
+    <div class="list-section" *ngIf="!modoPDV">
+      <div class="header-section">
+        <h2>Histórico de Vendas</h2>
+        <p>Acompanhe as transações realizadas</p>
+      </div>
+
+      <ion-card class="data-card" *ngIf="historicoVendas.length > 0">
+        <ion-list lines="full">
+          <ion-item *ngFor="let venda of historicoVendas.slice().reverse()">
+            <ion-avatar slot="start" class="avatar-bg">
+              <ion-icon name="bag-check" color="success"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ venda.clienteNome }}</h2>
+              <p>{{ venda.dataVenda | date:'dd/MM/yyyy HH:mm' }} | ID: {{ venda.id.substring(0,8) }}</p>
+            </ion-label>
+            <div slot="end" class="price-tag">
+              R$ {{ venda.total | number:'1.2-2' }}
+            </div>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+
+      <div class="empty-state" *ngIf="historicoVendas.length === 0">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <h3>Nenhuma venda realizada</h3>
+        <p>Inicie o PDV para registrar a primeira venda.</p>
+        <ion-button shape="round" color="primary" (click)="iniciarVenda()">
+          Iniciar Venda
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Interface PDV (Modo Venda) -->
+    <div class="pdv-section" *ngIf="modoPDV">
+      
+      <div class="header-section">
+        <h2>Ponto de Venda</h2>
+        <p>Preencha os dados e adicione itens ao carrinho</p>
+      </div>
+
+      <ion-row>
+        <!-- Coluna Esquerda: Cliente e Produtos -->
+        <ion-col size="12" size-md="7">
+          
+          <ion-card class="pdv-card">
+            <ion-card-header>
+              <ion-card-title>1. Selecione o Cliente</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-item class="input-item">
+                <ion-label position="stacked">Cliente</ion-label>
+                <ion-select [(ngModel)]="clienteSelecionado" placeholder="Selecione..." interface="popover">
+                  <ion-select-option *ngFor="let c of clientes" [value]="c">{{ c.nome }}</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-card-content>
+          </ion-card>
+
+          <ion-card class="pdv-card">
+            <ion-card-header>
+              <ion-card-title>2. Adicionar Produtos</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-row class="ion-align-items-end">
+                <ion-col size="8">
+                  <ion-item class="input-item">
+                    <ion-label position="stacked">Produto</ion-label>
+                    <ion-select [(ngModel)]="produtoAddId" placeholder="Selecione um produto..." interface="popover">
+                      <ion-select-option *ngFor="let p of produtos" [value]="p.id">
+                        {{ p.nome }} (Estoque: {{p.estoque}})
+                      </ion-select-option>
+                    </ion-select>
+                  </ion-item>
+                </ion-col>
+                <ion-col size="4">
+                  <ion-item class="input-item">
+                    <ion-label position="stacked">Qtd.</ion-label>
+                    <ion-input type="number" [(ngModel)]="quantidadeAdd" min="1"></ion-input>
+                  </ion-item>
+                </ion-col>
+              </ion-row>
+              <ion-button expand="block" color="secondary" class="ion-margin-top" (click)="adicionarItem()">
+                <ion-icon name="add" slot="start"></ion-icon> Adicionar ao Carrinho
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+
+        </ion-col>
+
+        <!-- Coluna Direita: Carrinho -->
+        <ion-col size="12" size-md="5">
+          
+          <ion-card class="cart-card">
+            <ion-card-header>
+              <ion-card-title>Resumo do Carrinho</ion-card-title>
+            </ion-card-header>
+            
+            <ion-list lines="full">
+              <ion-item *ngIf="carrinho.length === 0">
+                <ion-label color="medium" class="ion-text-center">Carrinho vazio</ion-label>
+              </ion-item>
+
+              <ion-item *ngFor="let item of carrinho; let i = index">
+                <ion-label>
+                  <h2>{{ item.produtoNome }}</h2>
+                  <p>{{ item.quantidade }}x R$ {{ item.precoUnitario | number:'1.2-2' }}</p>
+                </ion-label>
+                <div slot="end" class="item-actions">
+                  <span class="item-subtotal">R$ {{ (item.quantidade * item.precoUnitario) | number:'1.2-2' }}</span>
+                  <ion-button fill="clear" color="danger" (click)="removerItem(i)">
+                    <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+                  </ion-button>
+                </div>
+              </ion-item>
+            </ion-list>
+
+            <div class="cart-footer">
+              <div class="total-row">
+                <span>Total</span>
+                <span class="total-value">R$ {{ totalVenda | number:'1.2-2' }}</span>
+              </div>
+
+              <ion-button expand="block" color="success" size="large" (click)="confirmarVenda()">
+                Finalizar Venda
+              </ion-button>
+              <ion-button expand="block" fill="clear" color="medium" (click)="cancelarVenda()">
+                Cancelar
+              </ion-button>
+            </div>
+          </ion-card>
+
+        </ion-col>
+      </ion-row>
+
+    </div>
+
+  </div>
+</ion-content>

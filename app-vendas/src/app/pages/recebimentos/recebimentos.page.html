@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contas a Receber</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="container">
+    
+    <div class="header-section">
+      <h2>Gestão Financeira</h2>
+      <p>Controle os recebimentos das vendas realizadas</p>
+    </div>
+
+    <ion-card class="data-card" *ngIf="recebimentos.length > 0">
+      <ion-list lines="full">
+        <ion-item *ngFor="let rec of recebimentos">
+          
+          <ion-avatar slot="start" class="avatar-bg" [ngClass]="{'bg-success': rec.status === 'Pago', 'bg-warning': rec.status === 'Pendente' && !isAtrasado(rec.dataVencimento), 'bg-danger': rec.status === 'Pendente' && isAtrasado(rec.dataVencimento)}">
+            <ion-icon name="wallet"></ion-icon>
+          </ion-avatar>
+          
+          <ion-label>
+            <h2>{{ rec.clienteNome }}</h2>
+            <p>Emissão: {{ rec.dataEmissao | date:'dd/MM/yyyy' }} | Ref: Venda {{ rec.vendaId.substring(0,6) }}</p>
+            
+            <div class="status-info">
+              <span class="badge" [ngClass]="{'badge-success': rec.status === 'Pago', 'badge-warning': rec.status === 'Pendente'}">
+                {{ rec.status }}
+              </span>
+              
+              <span class="vencimento" *ngIf="rec.status === 'Pendente'" [class.atrasado]="isAtrasado(rec.dataVencimento)">
+                Vence em: {{ rec.dataVencimento | date:'dd/MM/yyyy' }}
+              </span>
+              <span class="vencimento text-success" *ngIf="rec.status === 'Pago'">
+                Pago em: {{ rec.dataPagamento | date:'dd/MM/yyyy' }}
+              </span>
+            </div>
+          </ion-label>
+          
+          <div slot="end" class="action-column">
+            <div class="price-tag">
+              R$ {{ rec.valor | number:'1.2-2' }}
+            </div>
+            <ion-button *ngIf="rec.status === 'Pendente'" color="success" size="small" (click)="confirmarBaixa(rec)">
+              Dar Baixa
+            </ion-button>
+          </div>
+
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <div class="empty-state" *ngIf="recebimentos.length === 0">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <h3>Nenhuma conta a receber</h3>
+      <p>As contas aparecerão aqui automaticamente quando você realizar uma venda.</p>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,130 @@
+.custom-bg {
+  --background: var(--ion-background-color);
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 24px;
+  
+  h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.search-card {
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin: 0 0 24px 0;
+  
+  ion-segment {
+    margin-bottom: 12px;
+  }
+  
+  ion-searchbar {
+    --box-shadow: none;
+    --background: rgba(15, 23, 42, 0.6);
+    --color: #fff;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: 8px;
+  }
+}
+
+.data-card {
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin: 0;
+  
+  .avatar-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    
+    ion-icon {
+      font-size: 24px;
+    }
+    
+    &.text-primary { color: var(--ion-color-primary); }
+    &.text-secondary { color: var(--ion-color-secondary); }
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    
+    h2 {
+      font-weight: 600;
+      color: #fff;
+    }
+    
+    p {
+      color: var(--ion-color-medium);
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.price-tag {
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  font-size: 1.1rem;
+}
+
+.date-tag {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+  
+  strong {
+    color: #fff;
+    font-size: 0.9rem;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 12px;
+  
+  ion-icon {
+    font-size: 64px;
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 24px;
+  }
+}

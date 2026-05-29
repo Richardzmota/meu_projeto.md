@@ -1,0 +1,109 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="novoCliente()" *ngIf="!mostrarFormulario">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Novo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="container">
+    
+    <!-- Listagem de Clientes -->
+    <div class="list-section" *ngIf="!mostrarFormulario">
+      <div class="header-section">
+        <h2>Gerenciamento de Clientes</h2>
+        <p>Cadastre e gerencie a carteira de clientes</p>
+      </div>
+
+      <ion-card class="data-card" *ngIf="clientes.length > 0">
+        <ion-list lines="full">
+          <ion-item *ngFor="let cliente of clientes">
+            <ion-avatar slot="start" class="avatar-bg">
+              <ion-icon name="person" color="primary"></ion-icon>
+            </ion-avatar>
+            <ion-label>
+              <h2>{{ cliente.nome }}</h2>
+              <p>{{ cliente.tipoDocumento === 'cnpj' ? 'CNPJ' : 'CPF' }}: {{ cliente.cpf }} | {{ cliente.telefone }}</p>
+            </ion-label>
+            <ion-buttons slot="end" *ngIf="perfil !== 'funcionario'">
+              <ion-button color="medium" (click)="editarCliente(cliente)">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-button>
+              <ion-button color="danger" (click)="confirmarExclusao(cliente.id)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-buttons>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+
+      <div class="empty-state" *ngIf="clientes.length === 0">
+        <ion-icon name="people-circle-outline"></ion-icon>
+        <h3>Nenhum cliente cadastrado</h3>
+        <p>Clique em "Novo" para adicionar o primeiro cliente.</p>
+        <ion-button shape="round" color="primary" (click)="novoCliente()">
+          Adicionar Cliente
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Formulário de Cadastro/Edição -->
+    <div class="form-section" *ngIf="mostrarFormulario">
+      <div class="header-section">
+        <h2>{{ editandoId ? 'Editar Cliente' : 'Novo Cliente' }}</h2>
+        <p>Preencha os dados abaixo</p>
+      </div>
+
+      <ion-card class="form-card">
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">Nome Completo <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input type="text" [(ngModel)]="clienteAtual.nome" placeholder="Ex: João da Silva"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Tipo de Documento <ion-text color="danger">*</ion-text></ion-label>
+            <ion-select [(ngModel)]="clienteAtual.tipoDocumento" interface="popover">
+              <ion-select-option value="cpf">Pessoa Física (CPF)</ion-select-option>
+              <ion-select-option value="cnpj">Pessoa Jurídica (CNPJ)</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">{{ clienteAtual.tipoDocumento === 'cnpj' ? 'CNPJ' : 'CPF' }} <ion-text color="danger">*</ion-text></ion-label>
+            <ion-input type="text" [(ngModel)]="clienteAtual.cpf" [placeholder]="clienteAtual.tipoDocumento === 'cnpj' ? '00.000.000/0000-00' : '000.000.000-00'"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">E-mail</ion-label>
+            <ion-input type="email" [(ngModel)]="clienteAtual.email" placeholder="email@exemplo.com"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Telefone</ion-label>
+            <ion-input type="tel" [(ngModel)]="clienteAtual.telefone" placeholder="(00) 00000-0000"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Endereço</ion-label>
+            <ion-input type="text" [(ngModel)]="clienteAtual.endereco" placeholder="Rua, Número, Bairro"></ion-input>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button fill="outline" color="medium" (click)="cancelarFormulario()">Cancelar</ion-button>
+            <ion-button color="primary" (click)="salvarCliente()">Salvar Cliente</ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+</ion-content>

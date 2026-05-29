@@ -1,0 +1,109 @@
+.welcome-card {
+  margin-bottom: 24px;
+  padding: 10px 0;
+  
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+  p {
+    font-size: 15px;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.stat-card {
+  margin: 0;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  ion-card-header {
+    padding: 20px 20px 5px;
+    
+    ion-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    
+    ion-card-subtitle {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--ion-color-medium);
+    }
+  }
+
+  ion-card-content {
+    padding: 0 20px 20px;
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+    }
+  }
+
+  &.primary-card {
+    background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(30,41,59,0.8) 100%);
+    border: 1px solid rgba(59,130,246,0.2);
+    ion-icon {
+      color: var(--ion-color-primary);
+      filter: drop-shadow(0 0 8px rgba(59,130,246,0.5));
+    }
+  }
+
+  &.success-card {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(30,41,59,0.8) 100%);
+    border: 1px solid rgba(16,185,129,0.2);
+    ion-icon {
+      color: var(--ion-color-success);
+      filter: drop-shadow(0 0 8px rgba(16,185,129,0.5));
+    }
+  }
+}
+
+ion-list-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  padding-left: 0;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.recent-list {
+  background: transparent;
+  
+  ion-item {
+    --background: rgba(30, 41, 59, 0.7);
+    --border-radius: 12px;
+    --padding-start: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    
+    h3 {
+      font-weight: 600;
+      color: #fff;
+      font-size: 15px;
+    }
+    
+    p {
+      color: var(--ion-color-medium);
+      font-size: 13px;
+    }
+    
+    ion-note {
+      font-weight: 600;
+      font-size: 14px;
+    }
+  }
+}

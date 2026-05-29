@@ -1,0 +1,109 @@
+ion-content.login-content {
+  --background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  margin-top: 10vh;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #3880ff 0%, #3171e0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    box-shadow: 0 8px 16px rgba(56, 128, 255, 0.3);
+
+    ion-icon {
+      font-size: 40px;
+      color: white;
+    }
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 5px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #cccccc;
+    margin: 0;
+  }
+}
+
+.custom-input {
+  --background: #1e1e1e;
+  --color: #ffffff;
+  --border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+
+  ion-icon {
+    color: #92949c;
+    margin-right: 10px;
+  }
+  
+  ion-input {
+    --padding-start: 0;
+    --color: #ffffff;
+    color: #ffffff;
+  }
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 30px;
+
+  a {
+    font-size: 14px;
+    color: #3880ff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+}
+
+.login-btn {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(56, 128, 255, 0.3);
+  font-weight: 600;
+  height: 50px;
+  margin-bottom: 30px;
+}
+
+.register-prompt {
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: 20px;
+
+  p {
+    font-size: 14px;
+    color: #666;
+    
+    a {
+      color: #3880ff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  }
+}

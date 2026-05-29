@@ -1,0 +1,40 @@
+<ion-content class="ion-padding login-content">
+  <div class="login-container">
+    <div class="logo-section">
+      <div class="logo-circle">
+        <ion-icon name="briefcase-outline"></ion-icon>
+      </div>
+      <h2>Enterprise Sales</h2>
+      <p>Gerenciamento Inteligente</p>
+    </div>
+
+    <form (ngSubmit)="doLogin()">
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input type="text" placeholder="Usuário" [(ngModel)]="username" name="username" required></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input type="password" placeholder="Senha" [(ngModel)]="password" name="password" required></ion-input>
+      </ion-item>
+
+      <div class="forgot-password">
+        <a href="#">Esqueceu a senha?</a>
+      </div>
+
+      <ion-button expand="block" type="submit" class="login-btn" [disabled]="!username || !password">
+        ENTRAR
+      </ion-button>
+    </form>
+    
+      <div class="register-prompt">
+        <p>Credenciais para o Professor:</p>
+        <div style="background: rgba(30,41,59,0.7); padding: 15px; border-radius: 8px; margin-top: 10px; border: 1px solid rgba(255,255,255,0.05); text-align: left; color: var(--ion-color-medium); font-size: 13px;">
+          <strong>Admin (Tudo):</strong> admin / admin<br>
+          <strong>Chefe (Tudo + Rank):</strong> chefe / chefe<br>
+          <strong>Funcionário (Só PDV):</strong> funcionario / funcionario
+        </div>
+      </div>
+  </div>
+</ion-content>

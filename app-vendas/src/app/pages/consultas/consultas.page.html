@@ -1,0 +1,86 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-header">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Consultas e Relatórios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="container">
+    
+    <div class="header-section">
+      <h2>Módulo de Consultas</h2>
+      <p>Busque rapidamente por informações do sistema</p>
+    </div>
+
+    <!-- Controles de Busca -->
+    <ion-card class="search-card">
+      <ion-card-content>
+        <ion-segment [(ngModel)]="tipoConsulta" (ionChange)="trocarTipoConsulta($event)">
+          <ion-segment-button value="vendas">
+            <ion-label>Histórico de Vendas</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="clientes">
+            <ion-label>Base de Clientes</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <ion-searchbar 
+          animated="true" 
+          placeholder="Digite para buscar..." 
+          [(ngModel)]="termoBusca"
+          (ionInput)="aplicarFiltro()"
+          class="ion-margin-top">
+        </ion-searchbar>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Resultados: Vendas -->
+    <ion-card class="data-card" *ngIf="tipoConsulta === 'vendas' && resultados.length > 0">
+      <ion-list lines="full">
+        <ion-item *ngFor="let venda of resultados">
+          <ion-avatar slot="start" class="avatar-bg text-primary">
+            <ion-icon name="analytics-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ venda.clienteNome }}</h2>
+            <p>{{ venda.dataVenda | date:'dd/MM/yyyy HH:mm' }} | Cód: {{ venda.id.substring(0,6) | uppercase }}</p>
+          </ion-label>
+          <div slot="end" class="price-tag">
+            R$ {{ venda.total | number:'1.2-2' }}
+          </div>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <!-- Resultados: Clientes -->
+    <ion-card class="data-card" *ngIf="tipoConsulta === 'clientes' && resultados.length > 0">
+      <ion-list lines="full">
+        <ion-item *ngFor="let cliente of resultados">
+          <ion-avatar slot="start" class="avatar-bg text-secondary">
+            <ion-icon name="person-outline"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ cliente.nome }}</h2>
+            <p>CPF: {{ cliente.cpf }}</p>
+            <p>Contato: {{ cliente.telefone || 'Não informado' }}</p>
+          </ion-label>
+          <div slot="end" class="date-tag">
+            Cadastrado em<br>
+            <strong>{{ cliente.dataCadastro | date:'dd/MM/yyyy' }}</strong>
+          </div>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="resultados.length === 0">
+      <ion-icon name="search-outline"></ion-icon>
+      <h3>Nenhum resultado encontrado</h3>
+      <p>Tente buscar usando outros termos.</p>
+    </div>
+
+  </div>
+</ion-content>

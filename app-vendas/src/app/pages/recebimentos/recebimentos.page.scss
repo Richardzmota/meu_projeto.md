@@ -1,0 +1,149 @@
+.custom-bg {
+  --background: var(--ion-background-color);
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 24px;
+  
+  h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.data-card {
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  margin: 0;
+  
+  .avatar-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    
+    ion-icon {
+      font-size: 24px;
+      color: white;
+    }
+    
+    &.bg-success { background: var(--ion-color-success); }
+    &.bg-warning { background: var(--ion-color-warning); }
+    &.bg-danger { background: var(--ion-color-danger); }
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    
+    h2 {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    
+    p {
+      color: var(--ion-color-medium);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.status-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  .badge {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    
+    &.badge-success {
+      background: rgba(var(--ion-color-success-rgb), 0.15);
+      color: var(--ion-color-success-shade);
+    }
+    
+    &.badge-warning {
+      background: rgba(var(--ion-color-warning-rgb), 0.15);
+      color: var(--ion-color-warning-shade);
+    }
+  }
+  
+  .vencimento {
+    font-size: 0.8rem;
+    color: #666;
+    
+    &.atrasado {
+      color: var(--ion-color-danger);
+      font-weight: 600;
+    }
+    
+    &.text-success {
+      color: var(--ion-color-success);
+    }
+  }
+}
+
+.action-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  
+  .price-tag {
+    font-weight: 700;
+    color: var(--ion-color-primary);
+    font-size: 1.1rem;
+  }
+  
+  ion-button {
+    margin: 0;
+    --border-radius: 6px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 12px;
+  
+  ion-icon {
+    font-size: 64px;
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 24px;
+  }
+}
